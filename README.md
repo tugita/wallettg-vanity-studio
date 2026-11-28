@@ -94,6 +94,16 @@ Keep the laptop cool: a hot GPU drops to about 2355 MHz from 3105 MHz and loses 
 * Python 3.10 or newer with Tkinter
 * Node.js 18 or newer
 
+## Two ways to install
+
+**Ready-to-run package.** Download the ZIP from
+[Releases](https://github.com/tugita/wallettg-vanity-studio/releases/latest). The CUDA kernels are already built, so only Python 3.10+ and Node.js 18+ are
+required: unpack, run `TEST_STUDIO.cmd`, then `START_GUI.cmd`. No CUDA Toolkit and no Visual Studio
+Build Tools for this download.
+
+**From source.** Clone the repository and let the app build the kernels on the first search, which
+needs the CUDA Toolkit and the C++ build tools. This is the path described below.
+
 ## Installation
 
 1. Clone the repository and enter the folder:
@@ -128,8 +138,10 @@ Keep the laptop cool: a hot GPU drops to about 2355 MHz from 3105 MHz and loses 
    Alternatives: `python app.py` for the English interface, `python app.py --raw` to open the
    private key tab directly.
 
-The CUDA kernels are compiled on the first click of START SEARCH (5 to 15 minutes, no timeout,
-logs in `v20_builds/<kernel>/compile.log`). To build them explicitly, run `BUILD_TWO_KERNELS.cmd`,
+When you install from source, the CUDA kernels are compiled on the first click of START SEARCH
+(5 to 15 minutes, no timeout, logs in `v20_builds/<kernel>/compile.log`). Compiled binaries are
+not stored in git because they are tied to the GPU architecture and toolchain; the release ZIP
+already contains them for `sm_89`. To build them explicitly, run `BUILD_TWO_KERNELS.cmd`,
 and `BUILD_RAW.cmd` for the private key kernel.
 
 ## Quick start

@@ -21,7 +21,15 @@ The repository does not ship `node_modules` - run `install-deps.cmd` once (it ca
 
 ---
 
-## 2. Install · Установка
+## 2. Install
+
+Two options:
+
+* **Ready-to-run package**: download the ZIP from [Releases](https://github.com/tugita/wallettg-vanity-studio/releases/latest). The kernels are already
+  built, so Python and Node.js are enough. Unpack and continue with step 3.
+* **From source**: clone the repository, run `install-deps.cmd`, and the app builds the
+  kernels on the first search (CUDA Toolkit and Build Tools required).
+ · Установка
 
 1. Copy or clone the project to a path without Cyrillic characters, for example
    `D:\TONWALLET\VanityStudio`. Do not rename or delete `baseline\`, `v20\`, `v20_builds\`,

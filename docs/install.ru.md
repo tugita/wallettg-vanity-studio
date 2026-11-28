@@ -21,7 +21,15 @@ WalletTg Vanity Studio V22.1 - Windows 10/11 x64 + NVIDIA RTX.
 
 ---
 
-## 2. Установка · Install
+## 2. Установка
+
+Два варианта:
+
+* **Готовый пакет**: скачайте ZIP из [Releases](https://github.com/tugita/wallettg-vanity-studio/releases/latest). Ядра уже собраны, поэтому достаточно
+  Python и Node.js. Распакуйте и переходите к шагу 3.
+* **Из исходников**: склонируйте репозиторий, запустите `install-deps.cmd`, ядра соберутся
+  при первом поиске (нужны CUDA Toolkit и Build Tools).
+ · Install
 
 1. Скопируйте или склонируйте проект в путь без кириллицы, например `D:\TONWALLET\VanityStudio`.
    Не переименовывайте и не удаляйте `baseline\`, `v20\`, `v20_builds\`, `research\`.
