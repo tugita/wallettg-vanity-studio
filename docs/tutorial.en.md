@@ -22,7 +22,7 @@ The black tab strip at the very top switches the whole window, including its set
 ## 2. Your first search (12 words) · Первый поиск (12 слов)
 
 1. **Search type** → `Literal text / suffix`.
-2. **Target characters** → `TUGITA` (1–12 symbols from `A-Z a-z 0-9 - _`).
+2. **Target characters**: the ending you want. `_TON` and `_DoG` take seconds, `_7777`, `_Gram` and `_SOL_` about half an hour, `TUGITA` about a day. 1 to 12 Base64url symbols.
 3. **Match position** → `At the end`.
 4. **Case** → `Exact case`.
 5. **Ready templates** - optional; picking one fills the fields, and you may edit them afterwards.

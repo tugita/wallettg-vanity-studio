@@ -35,7 +35,7 @@ Two wallet formats:
 
 ## Features
 
-* **Literal text**: `TUGITA`, `777777`, `AAA999`, `-SOL-`, 1 to 12 Base64url characters.
+* **Literal text**: any ending you like, 1 to 12 Base64url characters. Popular choices: `_TON`, `_Gram`, `_DoG`, `_7777`, `_SOL_`, `TUGITA`, `777777`, `AAA999`, `-SOL-`.
 * **Structural mask**: `A` uppercase, `a` lowercase, `9` digit, `-` and `_` literal, `?` any.
 * **Character records**: 26 metrics, including most digits, longest uppercase run, most repeated
   letters, case alternation and distinct symbols.
@@ -54,6 +54,20 @@ Two wallet formats:
 * **Two languages**: English by default, Russian with one click, the choice is remembered.
 * **Live telemetry**: keys per second, GPU load, temperature, power, VRAM, SM clock.
 * **Self-test on start**: 64 wallets through four crypto stages plus a reference fingerprint.
+
+### Example endings
+
+| Ending | Symbols | Median time to the first hit on an RTX 4060 Laptop |
+|---|---:|---|
+| `_TON` | 4 | 24 seconds |
+| `_DoG` | 4 | 24 seconds |
+| `_7777` | 5 | 26 minutes |
+| `_Gram` | 5 | 26 minutes |
+| `_SOL_` | 5 | 26 minutes |
+| `TUGITA` | 6 | 27 hours |
+
+Every extra character multiplies the expected time by about 64. The app shows the estimate for the
+pattern you type and updates it from the live speed.
 
 ## Performance
 
@@ -121,7 +135,7 @@ and `BUILD_RAW.cmd` for the private key kernel.
 ## Quick start
 
 1. Set **Search type** to `Literal text / suffix`.
-2. Type `TUGITA` into **Target characters**.
+2. Type the ending into **Target characters**: `_TON` takes seconds, `_7777` or `_Gram` about half an hour, `TUGITA` about a day.
 3. Read the **Expected time** line under the settings.
 4. Press **START SEARCH**. Matches appear in the table; double-click a row for the wallet card.
 5. Press **Show 12 words**, write them down, import them into the native Telegram Gram wallet.

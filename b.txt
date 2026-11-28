@@ -1,0 +1,34 @@
+﻿## Features
+
+* **Literal text**: any ending you like, 1 to 12 Base64url characters. Popular choices: `_TON`, `_Gram`, `_DoG`, `_7777`, `_SOL_`, `TUGITA`, `777777`, `AAA999`, `-SOL-`.
+* **Structural mask**: `A` uppercase, `a` lowercase, `9` digit, `-` and `_` literal, `?` any.
+* **Character records**: 26 metrics, including most digits, longest uppercase run, most repeated
+  letters, case alternation and distinct symbols.
+* **Wanted character anywhere**: counts occurrences across the 46 mutable address symbols.
+* **Positions**: end of the address, start after `UQ`, or anywhere; four case modes.
+* **Near matches**: stores wallets where N of the positions matched and keeps the best 500.
+* **Both address formats in one pass**: `UQ...` and `EQ...` are two forms of the same account,
+  so checking both doubles the hit rate for suffixes at no extra cost.
+* **Expected search time**: median, average and the 90 percent mark, recalculated from the real
+  measured speed.
+* **38 ready templates**, editable after choosing.
+* **Independent verification**: every candidate is re-derived with Node.js and OpenSSL
+  (`@scure/bip39`, `node:crypto`, `@ton/core`) before it reaches the database.
+* **Encrypted secrets**: BIP39 entropy and private keys are stored only as Windows DPAPI
+  ciphertext for the current user account.
+* **Two languages**: English by default, Russian with one click, the choice is remembered.
+* **Live telemetry**: keys per second, GPU load, temperature, power, VRAM, SM clock.
+* **Self-test on start**: 64 wallets through four crypto stages plus a reference fingerprint.
+
+### Example endings
+
+| Ending | Symbols | Median time to the first hit on an RTX 4060 Laptop |
+|---|---:|---|
+| `_TON` | 4 | 24 seconds |
+| `_DoG` | 4 | 24 seconds |
+| `_7777` | 5 | 26 minutes |
+| `_Gram` | 5 | 26 minutes |
+| `_SOL_` | 5 | 26 minutes |
+| `TUGITA` | 6 | 27 hours |
+
+Every extra character multiplies the expected time by about 64. The app shows the estimate for the
