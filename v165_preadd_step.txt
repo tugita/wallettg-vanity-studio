@@ -1,0 +1,5 @@
+#define V12_STEP(A,B,C,D,E,F,G,H,WORD,INDEX) do { \
+ const uint64_t _v12_t1=((SHA512K[(INDEX)]+(WORD))+(H)) + ((ror64((E),14)^ror64((E),18)^ror64((E),41))+V12_CH((E),(F),(G))); \
+ const uint64_t _v12_t2=(ror64((A),28)^ror64((A),34)^ror64((A),39))+V12_MAJ((A),(B),(C)); \
+ (D)+=_v12_t1; (H)=_v12_t1+_v12_t2; \
+} while(0)

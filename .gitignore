@@ -1,0 +1,22 @@
+# build artefacts and dependencies
+node_modules/
+__pycache__/
+*.pyc
+
+# compiled CUDA binaries: built on the first START SEARCH or via BUILD_*.cmd
+v20_builds/
+research/*.exe
+
+# local state: database, WAL journal, settings, logs
+results/
+ui_settings.json
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+npm_once.log
+wordlist_once.log
+
+# search output
+v12_results/
+experiments/*.csv
+baseline/v12_results/
