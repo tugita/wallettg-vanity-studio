@@ -1,2 +1,0 @@
-﻿docs/tutorial.en.md | 2. **Target characters**: the ending you want. `_TON` and `_DoG` take seconds, `_7777`, `_Gram` and `_SOL_` about half an hour, `TUGITA` about a day. 1 to 12 Base64url symbols.
-docs/tutorial.ru.md | 2. **������� �������**: ������ ���������. `_TON` � `_DoG` ��������� �� �������, `_7777`, `_Gram` � `_SOL_` �������� �� �������, `TUGITA` �������� �� �����. �� 1 �� 12 �������� Base64url.
