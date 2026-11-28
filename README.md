@@ -5,6 +5,8 @@ A Windows application that finds TON wallets whose address ends with the text yo
 (`...TUGITA`, `...777777`, `...-SOL-`) and gives you a standard wallet that the Telegram Gram
 wallet accepts, with every match verified independently before it is saved.
 
+![WalletTg Vanity Studio: TON suffix search running](docs/images/window.png)
+
 ```
 12 words (BIP39) -> PBKDF2-HMAC-SHA512 x2048 -> SLIP-0010 m/44'/607'/0'
    -> Ed25519 -> WalletTrampoline StateInit (subwallet id 0x7FFF7F11)

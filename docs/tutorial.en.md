@@ -3,6 +3,8 @@
 A practical walkthrough of WalletTg Vanity Studio V22.1.
 Практическое руководство по WalletTg Vanity Studio V22.1.
 
+![Main window](images/window.png)
+
 ---
 
 ## 1. The two tabs · Две вкладки
