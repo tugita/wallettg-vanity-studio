@@ -221,3 +221,16 @@ The tool generates wallets for you. It does not attack, scan or interact with an
 wallets or keys, and using it against other people's funds is illegal. A vanity address adds no
 privacy or security: the 12 words are the only thing that matters. Use at your own risk, no
 warranty is provided.
+
+## License
+
+MIT, see [LICENSE](LICENSE). It covers the code written for this project: the CUDA kernels,
+the application, the verifier, the build system and the documentation.
+
+Third-party parts keep their own terms:
+
+* the BIP39 English word list follows the BIP39 specification;
+* `WalletTrampoline.boc` is the contract artifact from the TON wallet contract repository;
+* the Ed25519 formulas follow TweetNaCl, which is in the public domain, and the comb tables are
+  generated inside this project;
+* `@scure/bip39` and `@ton/core` are npm dependencies used under their own licenses.
