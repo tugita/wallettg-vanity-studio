@@ -73,18 +73,20 @@ pattern you type and updates it from the live speed.
 
 Measured on a laptop RTX 4060 (24 SMs, CUDA 13.4):
 
-| Search | Odds per key | Median time to the first hit |
-|---|---:|---|
-| `AA9999` at the end | 1 in 5 083 | under a second |
-| `_TON` at the end | 1 in 8 388 608 | 24 seconds |
-| `_7777` at the end | 1 in 536 870 912 | 26 minutes |
-| `TUGITA`, case-insensitive | 1 in 536 870 912 | 26 minutes |
-| `TUGITA` at the end | 1 in 34 359 738 368 | 27 hours |
-| `TUGITA`, private key mode | 1 in 34 359 738 368 | 4.7 hours |
+| Search | Type | Odds per key | Median time to the first hit |
+|---|---|---:|---|
+| `AA9999`, any two uppercase letters and four digits | Mask | 1 in 5 083 | under a second |
+| `_TON` at the end | Literal | 1 in 8 388 608 | 24 seconds |
+| `_7777` at the end | Literal | 1 in 536 870 912 | 26 minutes |
+| `TUGITA`, case-insensitive | Literal | 1 in 536 870 912 | 26 minutes |
+| `TUGITA` at the end | Literal | 1 in 34 359 738 368 | 27 hours |
+| `TUGITA`, private key mode | Literal | 1 in 34 359 738 368 | 4.7 hours |
 
 The rate is 242 000 keys per second, which is 484 000 addresses per second because UQ and EQ are checked together. The private key mode runs at 1 400 000 keys per second.
 
 Case-insensitive matching accepts all 64 case variants of a six-letter pattern (`tugita`, `TuGiTa` and so on), two choices for each of the six letters, so its odds are 64 times better than the exact match. That is why the same word needs 27 hours in one mode and 26 minutes in the other.
+
+In a structural mask `A` stands for any uppercase letter (26 of 64 symbols) and `9` for any digit (10 of 64), which is why `AA9999` matches one key in 5 083. Typed as literal text the same six characters would mean exactly `A`, `A`, `9`, `9`, `9`, `9`, a 34 billion to one chance, about 27 hours. Checked on the GPU: 96 hits in 500 000 keys for the mask, none for the literal.
 
 Speed scales with the graphics card: a desktop RTX 4090 or 5090 produces several times more.
 The app shows the expected time for the selected pattern and updates it from the live speed.
