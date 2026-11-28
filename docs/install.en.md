@@ -1,6 +1,6 @@
 # Installation · Установка
 
-WalletTg Vanity Studio V22.1 — Windows 10/11 x64 + NVIDIA RTX.
+WalletTg Vanity Studio V22.1 - Windows 10/11 x64 + NVIDIA RTX.
 
 ---
 
@@ -17,7 +17,7 @@ WalletTg Vanity Studio V22.1 — Windows 10/11 x64 + NVIDIA RTX.
 | Node.js | 18 or newer (tested on 24.x) | independent verification of every hit |
 | Disk | ~150 MB + space for the database | |
 
-The repository does not ship `node_modules` — run `install-deps.cmd` once (it calls `npm install` in `baseline/`). Without it the verifier cannot start.
+The repository does not ship `node_modules` - run `install-deps.cmd` once (it calls `npm install` in `baseline/`). Without it the verifier cannot start.
 
 ---
 
@@ -63,9 +63,9 @@ The repository does not ship `node_modules` — run `install-deps.cmd` once (it 
   `v20_builds\<kernel>\compile.log`.
 * Before any search the GPU runs a mandatory self-test: 64 wallets, four crypto stages
   (SHA-512, PBKDF2, SLIP-0010, Ed25519) plus a reference fingerprint. Only after it passes
-  does the search begin. If it fails, the search is blocked — this is protection, not a bug.
+  does the search begin. If it fails, the search is blocked - this is protection, not a bug.
 * To build manually: `BUILD_TWO_KERNELS.cmd` (search kernels) and `BUILD_RAW.cmd`
-  (the raw-key test kernel).
+  (the private key kernel).
 
 ---
 
@@ -91,11 +91,11 @@ The repository does not ship `node_modules` — run `install-deps.cmd` once (it 
 
 | Symptom | Cause and fix |
 |---|---|
-| `[FAIL] Node verifier syntax` | Node.js missing or older than 18 — install it and reopen the console |
+| `[FAIL] Node verifier syntax` | Node.js missing or older than 18 - install it and reopen the console |
 | `[FAIL] Python GUI syntax` | Python below 3.10, or the file was edited incorrectly |
 | `Build failed: see compile.log` | `vcvars64.bat` path or `nvcc` missing; check the log for the first `error:` line |
 | `nvcc not found` | add CUDA `bin` to `PATH` or set `NVCC=C:\...\nvcc.exe` |
 | GPU self-test mismatch | the binary does not match its sources; rebuild the kernels |
 | GUI does not start | run `python app.py` from a console and read the traceback |
 | No GPU telemetry | `nvidia-smi` not in `PATH`; the search itself is unaffected |
-| Program freezes on the first search | a kernel build is running — watch the Log tab and `compile.log` |
+| Program freezes on the first search | a kernel build is running - watch the Log tab and `compile.log` |

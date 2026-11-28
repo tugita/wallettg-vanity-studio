@@ -16,8 +16,8 @@ TWO=('v211_lop3_ch','v211_trimmed64_lop3_ch')
 BASE_RATE=240000  # keys/s used for the waiting-time estimate before a real measurement
 # BOTH format: every key is checked as one UQ and one EQ address.
 ADDR_FACTOR=2
-LABELS={'v211_lop3_ch':'LOP3 CH — быстрый контроль',
-        'v211_trimmed64_lop3_ch':'Trimmed64 + LOP3 CH — победитель теста 20M'}
+LABELS={'v211_lop3_ch':'LOP3 CH - быстрый контроль',
+        'v211_trimmed64_lop3_ch':'Trimmed64 + LOP3 CH - лучший результат на 20M'}
 MODES={'Точный текст / окончание':'pattern','Маска структуры':'mask','Рекорды по символам':'metric','Нужный символ в любом месте':'char'}
 POSITIONS={'В конце':'suffix','В начале после UQ':'prefix','В любом месте':'any'}
 CASES={'Точный регистр':'strict','Без учёта регистра':'insensitive','Только большие буквы в образце':'upper','Только маленькие буквы в образце':'lower'}
@@ -83,7 +83,7 @@ INPUT_BG='#f2f7ff';INPUT_FG='#142339';INPUT_FOCUS='#63e0d2'
 
 class Studio(RawTabMixin):
  def __init__(self,root):
-  self.root=root;root.title('WalletTg Vanity Studio v22.0 — GPU · UQ+EQ (2x)');root.geometry('1260x790');root.minsize(1040,690)
+  self.root=root;root.title('WalletTg Vanity Studio v22.0 - GPU · UQ+EQ (2x)');root.geometry('1260x790');root.minsize(1040,690)
   root.configure(bg=BG)
   self.q=queue.Queue();self.proc=None;self.worker=None;self.building=False;self.running=False;self.pending=False
   self.session=0;self.checked=0;self.speed=0.;self.exacts=0;self.nears=0;self.records=0;self.gpu_stop=threading.Event()
@@ -239,9 +239,9 @@ class Studio(RawTabMixin):
   for name,label in labels:
    box=ttk.Frame(stat,style='Panel.TFrame',padding=7);box.pack(side='left',expand=True,fill='x',padx=3)
    ttk.Label(box,text=label,font=('Segoe UI',8),style='Panel.TLabel').pack()
-   v=tk.StringVar(value='—');self.stvars[name]=v
+   v=tk.StringVar(value='-');self.stvars[name]=v
    ttk.Label(box,textvariable=v,font=('Segoe UI Semibold',13),foreground=ACCENT,background=PANEL).pack(pady=(2,0))
-  self.ratevar=tk.StringVar(value=i18n.tr('Адресов проверено (UQ+EQ): —'))
+  self.ratevar=tk.StringVar(value=i18n.tr('Адресов проверено (UQ+EQ): -'))
   ttk.Label(self.statusrow,textvariable=self.ratevar,foreground=ACCENT,
             font=('Segoe UI Semibold',10)).pack(side='right',padx=(12,0))
   foot=ttk.Frame(page);foot.pack(fill='x',padx=20,pady=(0,4))
@@ -595,7 +595,7 @@ class Studio(RawTabMixin):
      a,b,c,d,e,f=data;self.stvars['gpu'].set(a+'%');self.stvars['temp'].set(b+'°');self.stvars['power'].set(c+' Вт');self.stvars['mem'].set(d+'/'+e+' МБ');self.stvars['clock'].set(f)
     elif kind.startswith('raw_'):self._raw_poll(kind,data)
     elif kind=='event':self._event(data)
-    elif kind=='error':self._log(i18n.tr('ОШИБКА ')+data);self.status.set(i18n.tr('Ошибка — смотрите журнал'))
+    elif kind=='error':self._log(i18n.tr('ОШИБКА ')+data);self.status.set(i18n.tr('Ошибка - смотрите журнал'))
     elif kind=='done':
      stage,rc=data;self.proc=None
      if stage=='build':
@@ -650,7 +650,7 @@ class Studio(RawTabMixin):
   address,_,kind,score,utc=row
   self._open_wallet_ids.add(wallet_id)
   top=tk.Toplevel(self.root)
-  top.title(i18n.tr('Кошелёк TON — ')+address[:14]+'…')
+  top.title(i18n.tr('Кошелёк TON - ')+address[:14]+'…')
   top.configure(bg=BG);top.geometry('870x275');top.minsize(690,245)
   top.transient(self.root)
   def on_close():
@@ -684,7 +684,7 @@ class Studio(RawTabMixin):
    mnemonic=sub.stdout.strip()
    if len(mnemonic.split())!=12:raise RuntimeError(i18n.tr('Некорректная мнемоника'))
   except Exception as e:messagebox.showerror(i18n.tr('Секретная фраза'),str(e));return
-  top=tk.Toplevel(self.root);top.title(i18n.tr('Секретные слова — не передавать'));top.configure(bg=BG);top.geometry('700x200')
+  top=tk.Toplevel(self.root);top.title(i18n.tr('Секретные слова - не передавать'));top.configure(bg=BG);top.geometry('700x200')
   ttk.Label(top,text=address,foreground=ACCENT).pack(pady=12)
   var=tk.StringVar(value=mnemonic);secret_entry=self._input(top,var,width=74)
   secret_entry.configure(state='readonly',readonlybackground=INPUT_BG);secret_entry.pack(padx=20,pady=15)

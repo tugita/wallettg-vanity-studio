@@ -1,4 +1,4 @@
-"""Test tab: raw private-key search (no BIP39, no PBKDF2, no SLIP-0010).
+"""Private key tab: wallet search without BIP39 (no PBKDF2, no SLIP-0010).
 
 The whole mode lives in its own top-level tab with its own settings, counters and
 journal. Filters are at full parity with the BIP39 tab: exact text, structural
@@ -19,8 +19,8 @@ RAW_MODES = {'Точный текст / окончание': 'pattern',
              'Маска структуры': 'mask',
              'Рекорды по символам': 'metric',
              'Нужный символ в любом месте': 'char'}
-WARN_TEXT = ('ТЕСТОВЫЙ РЕЖИМ БЕЗ BIP39. Генерируется голый 32-байтный приватный ключ: '
-             'BIP39, PBKDF2 и SLIP-0010 не используются. 12 слов не существует — восстановить кошелёк '
+WARN_TEXT = ('РЕЖИМ БЕЗ BIP39. Генерируется только 32-байтный приватный ключ: '
+             'BIP39, PBKDF2 и SLIP-0010 не используются. 12 слов не существует - восстановить кошелёк '
              'можно только по приватному ключу; импорт по фразе в обычные TON-кошельки невозможен. '
              'Не храните здесь крупные суммы и не запускайте одновременно с поиском по 12 словам.')
 
@@ -139,24 +139,24 @@ class RawTabMixin:
         self._button(btns, 'Показать приватный ключ', self._raw_show_key).pack(side='left', padx=7)
         self._button(btns, 'Очистить экран', self._raw_clear).pack(side='left', padx=7)
         self._button(btns, 'Показать сохранённые', self._raw_show_saved).pack(side='left', padx=7)
-        self._button(btns, 'Удалить все (тест)…', self._raw_delete_all).pack(side='left', padx=7)
+        self._button(btns, 'Удалить все (режим)…', self._raw_delete_all).pack(side='left', padx=7)
 
-        self.raw_status = tk.StringVar(value=i18n.tr('Готово к тесту. Каждый кандидат независимо '
+        self.raw_status = tk.StringVar(value=i18n.tr('Готово к работе. Каждый кандидат независимо '
                                              'проверяется в Node, затем ключ шифруется DPAPI.'))
         ttk.Label(page, textvariable=self.raw_status, foreground=a.ACCENT,
                   wraplength=1130).pack(anchor='w', pady=(0, 4))
 
         # ---- own counters --------------------------------------------------
         st = ttk.Frame(page); st.pack(fill='x', pady=(0, 5))
-        self.raw_checked_var = tk.StringVar(value='—')
-        self.raw_speed_var = tk.StringVar(value='—')
-        self.raw_addr_speed_var = tk.StringVar(value='—')
+        self.raw_checked_var = tk.StringVar(value='-')
+        self.raw_speed_var = tk.StringVar(value='-')
+        self.raw_addr_speed_var = tk.StringVar(value='-')
         self.raw_hits_var = tk.StringVar(value='0')
         tiles = [('Ключей проверено', self.raw_checked_var), ('Ключей/с', self.raw_speed_var),
                  ('Адресов/с (UQ+EQ)', self.raw_addr_speed_var), ('Нагрузка GPU', self.stvars['gpu']),
                  ('GPU °C', self.stvars['temp']), ('Мощность', self.stvars['power']),
                  ('VRAM', self.stvars['mem']), ('SM MHz', self.stvars['clock']),
-                 ('Найдено (тест)', self.raw_hits_var)]
+                 ('Найдено (режим)', self.raw_hits_var)]
         for label, var in tiles:
             tile = ttk.Frame(st, style='Panel.TFrame', padding=6)
             tile.pack(side='left', expand=True, fill='x', padx=2)
@@ -329,8 +329,8 @@ class RawTabMixin:
         p = self.raw_proc
         if not p or p.poll() is not None:
             return
-        self.raw_status.set(i18n.tr('Остановка тестового поиска…'))
-        self._raw_log(i18n.tr('Останавливаю тестовый процесс; сохранённые ключи останутся в базе.'))
+        self.raw_status.set(i18n.tr('Остановка поиска по ключу…'))
+        self._raw_log(i18n.tr('Останавливаю процесс; сохранённые ключи останутся в базе.'))
 
         def kill():
             if os.name == 'nt':
@@ -389,8 +389,8 @@ class RawTabMixin:
             self.raw_proc = None
             self.raw_start_btn.configure(state='normal')
             self.raw_stop_btn.configure(state='disabled')
-            self.raw_status.set(i18n.tr('Тестовый поиск остановлен') if data else i18n.tr('Тестовый поиск завершён'))
-            self._raw_log(i18n.tr('Тестовый поиск остановлен') if data else i18n.tr('Тестовый поиск завершён'))
+            self.raw_status.set(i18n.tr('Поиск остановлен') if data else i18n.tr('Поиск завершён'))
+            self._raw_log(i18n.tr('Поиск остановлен') if data else i18n.tr('Поиск завершён'))
             self._raw_populate()
 
     def _raw_event(self, d):
@@ -423,7 +423,7 @@ class RawTabMixin:
             self._raw_log(i18n.tr('КРИТИЧЕСКАЯ ОШИБКА СОХРАНЕНИЯ: ') + str(e))
             self.raw_status.set(i18n.tr('КРИТИЧЕСКАЯ ОШИБКА СОХРАНЕНИЯ: ') + str(e))
             self._raw_stop()
-            messagebox.showerror(i18n.tr('Защита тестовых ключей'), str(e))
+            messagebox.showerror(i18n.tr('Защита ключей'), str(e))
 
     # ---------------------------------------------------------------- table
     def _raw_populate(self):
@@ -437,7 +437,7 @@ class RawTabMixin:
                 self.raw_tree.delete(iid)
         for wid, addr, score, utc, kind in rows:
             iid = str(wid)
-            values = (addr, i18n.tr(_KIND_TEXT.get(kind, '—')), score, utc.replace('T', ' ')[:19])
+            values = (addr, i18n.tr(_KIND_TEXT.get(kind, '-')), score, utc.replace('T', ' ')[:19])
             if self.raw_tree.exists(iid):
                 self.raw_tree.item(iid, values=values)
             else:
@@ -476,7 +476,7 @@ class RawTabMixin:
         address, cipher = row
         if not messagebox.askyesno(
                 i18n.tr('Показать приватный ключ'),
-                i18n.tr('32-байтный приватный ключ — единственный способ распоряжаться этим кошельком.\n'
+                i18n.tr('32-байтный приватный ключ - единственный способ распоряжаться этим кошельком.\n'
                         '12 слов не существует, восстановить его иначе нельзя.\n'
                         'Не показывайте ключ при демонстрации экрана и не пересылайте его. Показать?')):
             return
@@ -487,7 +487,7 @@ class RawTabMixin:
             return
         a = self._app()
         top = tk.Toplevel(self.root)
-        top.title(i18n.tr('Приватный ключ — только для офлайн-копии'))
+        top.title(i18n.tr('Приватный ключ - только для офлайн-копии'))
         top.configure(bg=a.BG)
         top.geometry('820x250')
         top.transient(self.root)
@@ -515,7 +515,7 @@ class RawTabMixin:
         self.raw_checked_var.set('0')
         self.raw_speed_var.set('0')
         self.raw_addr_speed_var.set('0')
-        self.raw_status.set(i18n.tr('Экран очищен. Ключи остались в базе — вернуть их можно кнопкой «Показать сохранённые».'))
+        self.raw_status.set(i18n.tr('Экран очищен. Ключи остались в базе - вернуть их можно кнопкой «Показать сохранённые».'))
         self._raw_log(i18n.tr('Экран очищен, записи в базе сохранены.'))
 
     def _raw_show_saved(self):
@@ -523,20 +523,20 @@ class RawTabMixin:
         self.raw_tree.selection_remove(*self.raw_tree.selection())
         self._raw_populate()
         total = self.db.execute('SELECT count(*) FROM raw_wallets').fetchone()[0]
-        self.raw_status.set(i18n.tr('Загружено тестовых записей из базы: {total}.', total=total))
-        self._raw_log(i18n.tr('Показаны сохранённые тестовые записи: {total}.', total=total))
+        self.raw_status.set(i18n.tr('Загружено записей из базы: {total}.', total=total))
+        self._raw_log(i18n.tr('Показаны сохранённые записи: {total}.', total=total))
 
     def _raw_delete_all(self):
         if self.raw_running:
-            messagebox.showwarning(i18n.tr('Поиск активен'), i18n.tr('Остановите тестовый поиск перед удалением.'))
+            messagebox.showwarning(i18n.tr('Поиск активен'), i18n.tr('Остановите поиск по ключу перед удалением.'))
             return
         n = self.db.execute('SELECT count(*) FROM raw_wallets').fetchone()[0]
         if not n:
-            messagebox.showinfo(i18n.tr('Пусто'), i18n.tr('Тестовая таблица пуста.'))
+            messagebox.showinfo(i18n.tr('Пусто'), i18n.tr('Таблица пуста.'))
             return
         if not messagebox.askyesno(
-                i18n.tr('Удаление тестовых ключей'),
-                i18n.tr('Удалить {n} тестовых кошельков вместе с зашифрованными приватными ключами?\n'
+                i18n.tr('Удаление ключей'),
+                i18n.tr('Удалить {n} кошельков вместе с зашифрованными приватными ключами?\n'
                         'Восстановить их будет невозможно.', n=n), icon='warning'):
             return
         with self.db:
@@ -544,8 +544,8 @@ class RawTabMixin:
         self.raw_after_id = 0
         self.raw_tree.delete(*self.raw_tree.get_children())
         self.raw_hits_var.set('0')
-        self.raw_status.set(i18n.tr('Удалено {n} тестовых записей. Действие необратимо.', n=n))
-        self._raw_log(i18n.tr('Удалено {n} тестовых записей.', n=n))
+        self.raw_status.set(i18n.tr('Удалено {n} записей. Действие необратимо.', n=n))
+        self._raw_log(i18n.tr('Удалено {n} записей.', n=n))
 
 
 _KIND_TEXT = {1: 'точный', 2: 'похожий', 3: 'рекорд'}

@@ -10,7 +10,7 @@ A practical walkthrough of WalletTg Vanity Studio V22.1.
 | Tab | What it does |
 |---|---|
 | `12 words · BIP39` | standard wallets: BIP39 mnemonic, PBKDF2 2048, SLIP-0010, Ed25519 → ~242 000 keys/s |
-| `No 12 words · private key` | test mode: a random 32-byte key, no PBKDF2 → ~1 400 000 keys/s, no mnemonic exists |
+| `No 12 words · private key` | private key mode: a random 32-byte key, no PBKDF2 → ~1 400 000 keys/s, no mnemonic exists |
 
 The black tab strip at the very top switches the whole window, including its settings and counters.
 Каждая вкладка имеет собственные настройки, счётчики, таблицу и журнал.
@@ -23,12 +23,12 @@ The black tab strip at the very top switches the whole window, including its set
 2. **Target characters** → `TUGITA` (1–12 symbols from `A-Z a-z 0-9 - _`).
 3. **Match position** → `At the end`.
 4. **Case** → `Exact case`.
-5. **Ready templates** — optional; picking one fills the fields, and you may edit them afterwards.
+5. **Ready templates** - optional; picking one fills the fields, and you may edit them afterwards.
 6. Read the **Expected time** line under the settings. It shows median, average and the 90 % mark,
    recalculated from the real measured speed.
 7. Press **START SEARCH**. The counter `Keys checked` and `Keys/s` start moving.
 
-> The BOTH format is always on: every key is checked as `UQ…` and `EQ…` — two legal text forms of
+> The BOTH format is always on: every key is checked as `UQ…` and `EQ…` - two legal text forms of
 > the same account. For suffixes this **doubles** the chance at no extra cost.
 
 ---
@@ -39,11 +39,11 @@ The black tab strip at the very top switches the whole window, including its set
 |---|---|
 | `Keys checked` | generated keys |
 | `Keys/s` | generation speed |
-| `Addresses checked (UQ+EQ)` | keys × 2 — the real number of candidate strings |
+| `Addresses checked (UQ+EQ)` | keys × 2 - the real number of candidate strings |
 | `GPU load`, `GPU °C`, `Power`, `VRAM`, `SM MHz` | hardware telemetry (needs `nvidia-smi`) |
 | `Exact`, `Near` | saved exact results / saved near matches |
 
-If `GPU load` is 0 % and the numbers stand still, no search is running — check the **Log** tab.
+If `GPU load` is 0 % and the numbers stand still, no search is running - check the **Log** tab.
 
 ---
 
@@ -64,8 +64,8 @@ be restored; the clipboard warning is there for a reason.
 **Search type** → `Character records`, then pick one of the 26 metrics (digits, uppercase runs,
 dash runs, case alternation, …).
 
-* `Minimum = 0` — save only each new maximum of the current run (recommended, full speed).
-* `Minimum = N` — save everything at or above N. With a low threshold the GPU produces thousands of
+* `Minimum = 0` - save only each new maximum of the current run (recommended, full speed).
+* `Minimum = N` - save everything at or above N. With a low threshold the GPU produces thousands of
   hits and the speed drops sharply, because every hit is independently verified.
 
 ---
@@ -74,19 +74,19 @@ dash runs, case alternation, …).
 
 Tick **Also store near matches** and set **Minimum matched positions** (for `TUGITA`, 4 means
 "4 or more of the 6 positions match"). Full matches go to the exact tab, partial ones to the near
-tab, where only the best 500 are kept. A low threshold slows the search down considerably — the
+tab, where only the best 500 are kept. A low threshold slows the search down considerably - the
 program warns you about it.
 
 ---
 
-## 7. Test mode without 12 words · Тест без 12 слов
+## 7. Private key mode (no 12 words) · Режим с приватным ключом
 
 Second tab, same filters (text, mask, character, 26 records, near, all 38 templates).
 
 1. Pick the search type and the target.
-2. Press **START (no 12 words)** — about 6× faster, because PBKDF2 is skipped entirely.
+2. Press **START (no 12 words)** - about 6× faster, because PBKDF2 is skipped entirely.
 3. A hit appears in the table with the type `exact` / `near` / `record`.
-4. **Show private key** reveals the 32-byte key — the *only* way to control this wallet.
+4. **Show private key** reveals the 32-byte key - the *only* way to control this wallet.
 
 **Trade-off:** there is no mnemonic. A phrase import into regular TON wallets will not work, so
 verify your client can import a raw key, and test with a small amount first: send a little, then
@@ -107,7 +107,7 @@ results stay in the database).
 * 12 words and private keys are the wallet. Never send them to anyone, never keep them in a cloud
   plaintext file, never show them while screen sharing.
 * Secrets are encrypted with Windows DPAPI for your user account. Reinstalling Windows or moving
-  the database to another account makes them unreadable — keep an offline copy.
+  the database to another account makes them unreadable - keep an offline copy.
 * The database runs in WAL mode: copy `wallets_dpapi.sqlite3` **together with** `-wal` and `-shm`.
 * **Clear screen** only hides rows. **Delete everything from DB** is irreversible and asks for two
   confirmations.
@@ -138,7 +138,7 @@ both forms.
 **`Keys/s` is much lower than 242 000.** Check the GPU temperature, close other GPU consumers, and
 make sure the search is actually running (`GPU load` near 99 %).
 
-**The program refuses to delete the database.** Stop the search first — deletion is blocked on
+**The program refuses to delete the database.** Stop the search first - deletion is blocked on
 purpose.
 
 **Where are the results?** `results\wallets_dpapi.sqlite3`; the GUI reads it, and the address

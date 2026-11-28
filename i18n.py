@@ -93,8 +93,8 @@ TABLE = {
     'Рекорд · больше разных символов': 'Record · most distinct characters',
     'Рекорд · серия цифр': 'Record · digit run',
     # ---- static UI ---------------------------------------------------------
-    'LOP3 CH — быстрый контроль': 'LOP3 CH — quick control',
-    'Trimmed64 + LOP3 CH — победитель теста 20M': 'Trimmed64 + LOP3 CH — winner of the 20M test',
+    'LOP3 CH - быстрый контроль': 'LOP3 CH - quick control',
+    'Trimmed64 + LOP3 CH - лучший результат на 20M': 'Trimmed64 + LOP3 CH - best result on the 20M benchmark',
     'Маска: A = заглавная, a = строчная, 9 = цифра, - = дефис, _ = подчёркивание, ? = любой.':
         'Mask: A = uppercase, a = lowercase, 9 = digit, - = dash, _ = underscore, ? = any.',
     'Выберите кошелёк: список закрепится для просмотра.':
@@ -199,12 +199,12 @@ TABLE = {
     'Защита результатов': 'Result protection',
     'GPU: поиск активен': 'GPU: search is running',
     'Адресов проверено (UQ+EQ): ': 'Addresses checked (UQ+EQ): ',
-    'Адресов проверено (UQ+EQ): —': 'Addresses checked (UQ+EQ): —',
+    'Адресов проверено (UQ+EQ): -': 'Addresses checked (UQ+EQ): -',
     ' · адресов/с: ': ' · addresses/s: ',
     ' Вт': ' W',
     ' МБ': ' MB',
     'ОШИБКА ': 'ERROR ',
-    'Ошибка — смотрите журнал': 'Error — see the log',
+    'Ошибка - смотрите журнал': 'Error - see the log',
     'Ошибка проверки собранных ядер: ': 'Error while checking the built kernels: ',
     'Сборка завершена': 'Build finished',
     'Ошибка сборки: см. compile.log': 'Build failed: see compile.log',
@@ -216,11 +216,11 @@ TABLE = {
     'Выберите адрес в таблице.': 'Select an address in the table.',
     'Адрес не найден': 'Address not found',
     'Эта запись уже удалена из базы.': 'This record was already deleted from the database.',
-    'Кошелёк TON — ': 'TON wallet — ',
+    'Кошелёк TON - ': 'TON wallet - ',
     'Карточка найденного кошелька': 'Found wallet card',
     'Полный адрес TON (UQ):': 'Full TON address (UQ):',
     'Полный адрес TON (UQ/EQ, оба формата одного кошелька):':
-        'Full TON address (UQ/EQ — both formats of the same wallet):',
+        'Full TON address (UQ/EQ - both formats of the same wallet):',
     'Точное совпадение': 'Exact match',
     'Похожий адрес': 'Near address',
     'Рекорд': 'Record',
@@ -233,15 +233,15 @@ TABLE = {
     'Ошибка BIP39: ': 'BIP39 error: ',
     'Некорректная мнемоника': 'Invalid mnemonic',
     'Секретная фраза': 'Secret phrase',
-    'Секретные слова — не передавать': 'Secret words — do not share',
+    'Секретные слова - не передавать': 'Secret words - do not share',
     'Буфер обмена': 'Clipboard',
     'Секретные слова временно находятся в буфере обмена. Очистите его после сохранения.':
         'The secret words are temporarily in the clipboard. Clear it after saving.',
     'Копировать 12 слов': 'Copy 12 words',
     # ---- raw mode ----------------------------------------------------------
-    'ТЕСТОВЫЙ РЕЖИМ БЕЗ BIP39. Генерируется голый 32-байтный приватный ключ: BIP39, PBKDF2 и SLIP-0010 не используются. 12 слов не существует — восстановить кошелёк можно только по приватному ключу; импорт по фразе в обычные TON-кошельки невозможен. Не храните здесь крупные суммы и не запускайте одновременно с поиском по 12 словам.':
-        'TEST MODE WITHOUT BIP39. A bare 32-byte private key is generated: BIP39, PBKDF2 and SLIP-0010 are not used. '
-        'There are no 12 words — the wallet can only be restored from the private key, and a phrase import into '
+    'РЕЖИМ БЕЗ BIP39. Генерируется только 32-байтный приватный ключ: BIP39, PBKDF2 и SLIP-0010 не используются. 12 слов не существует - восстановить кошелёк можно только по приватному ключу; импорт по фразе в обычные TON-кошельки невозможен. Не храните здесь крупные суммы и не запускайте одновременно с поиском по 12 словам.':
+        'BIP39-FREE MODE. Only a 32-byte private key is generated: BIP39, PBKDF2 and SLIP-0010 are not used. '
+        'There are no 12 words - the wallet can only be restored from the private key, and a phrase import into '
         'regular TON wallets is impossible. Do not keep large amounts here and do not run it together with the 12-word search.',
     'Ядро': 'Kernel',
     'raw_search.exe · Ed25519 + TON · без PBKDF2': 'raw_search.exe · Ed25519 + TON · no PBKDF2',
@@ -249,12 +249,12 @@ TABLE = {
     'НАЧАТЬ (без 12 слов)': 'START (no 12 words)',
     'Показать приватный ключ': 'Show private key',
     'Показать сохранённые': 'Show saved',
-    'Удалить все (тест)…': 'Delete everything (test)…',
-    'Готово к тесту. Каждый кандидат независимо проверяется в Node, затем ключ шифруется DPAPI.':
-        'Ready to test. Every candidate is verified independently in Node, then the key is DPAPI-encrypted.',
+    'Удалить все (режим)…': 'Delete everything…',
+    'Готово к работе. Каждый кандидат независимо проверяется в Node, затем ключ шифруется DPAPI.':
+        'Ready. Every candidate is verified independently in Node, then the key is DPAPI-encrypted.',
     'Ключей/с': 'Keys/s',
     'Адресов/с (UQ+EQ)': 'Addresses/s (UQ+EQ)',
-    'Найдено (тест)': 'Found (test)',
+    'Найдено (режим)': 'Found',
     'Тип': 'Type',
     'Совпало': 'Matched',
     'Журнал режима «без 12 слов»': 'Log of the "no 12 words" mode',
@@ -273,43 +273,43 @@ TABLE = {
         'Starting: BIP39 and PBKDF2 are not used, only Ed25519. Every candidate must be verified in Node.',
     'Старт: тип={mode}, цель={target}, позиция={pos}, регистр={case}, порог={minimum}, похожие={near}, формат=BOTH':
         'Start: type={mode}, target={target}, position={pos}, case={case}, threshold={minimum}, near={near}, format=BOTH',
-    'Остановка тестового поиска…': 'Stopping the test search…',
-    'Останавливаю тестовый процесс; сохранённые ключи останутся в базе.':
-        'Stopping the test process; saved keys stay in the database.',
+    'Остановка поиска по ключу…': 'Stopping the search…',
+    'Останавливаю процесс; сохранённые ключи останутся в базе.':
+        'Stopping the process; saved keys stay in the database.',
     'Ошибка: ': 'Error: ',
-    'Тестовый поиск остановлен': 'Test search stopped',
-    'Тестовый поиск завершён': 'Test search finished',
+    'Поиск остановлен': 'Search stopped',
+    'Поиск завершён': 'Search finished',
     'формат адреса': 'address format',
     'формат приватного ключа': 'private key format',
     'метаданные': 'metadata',
     'Найден адрес: {address} ({kind}, {score})': 'Address found: {address} ({kind}, {score})',
-    'Защита тестовых ключей': 'Test key protection',
+    'Защита ключей': 'Key protection',
     'Адрес скопирован: {address}': 'Address copied: {address}',
     'Приватный ключ': 'Private key',
     'Ключ не найден': 'Key not found',
-    '32-байтный приватный ключ — единственный способ распоряжаться этим кошельком.\n12 слов не существует, восстановить его иначе нельзя.\nНе показывайте ключ при демонстрации экрана и не пересылайте его. Показать?':
+    '32-байтный приватный ключ - единственный способ распоряжаться этим кошельком.\n12 слов не существует, восстановить его иначе нельзя.\nНе показывайте ключ при демонстрации экрана и не пересылайте его. Показать?':
         'A 32-byte private key is the only way to control this wallet.\nThere are no 12 words and no other way to restore it.\n'
         'Do not show the key while sharing your screen and never send it to anyone. Show?',
-    'Приватный ключ — только для офлайн-копии': 'Private key — for an offline copy only',
+    'Приватный ключ - только для офлайн-копии': 'Private key - for an offline copy only',
     'Приватный ключ (32 байта, hex). Единственный способ восстановления:':
         'Private key (32 bytes, hex). The only way to restore this wallet:',
     'Ключ временно находится в буфере обмена. Очистите его после сохранения.':
         'The key is temporarily in the clipboard. Clear it after saving.',
     'Копировать ключ': 'Copy key',
     'Приватный ключ показан для {address}': 'Private key shown for {address}',
-    'Экран очищен. Ключи остались в базе — вернуть их можно кнопкой «Показать сохранённые».':
-        'Screen cleared. The keys stay in the database — bring them back with "Show saved".',
+    'Экран очищен. Ключи остались в базе - вернуть их можно кнопкой «Показать сохранённые».':
+        'Screen cleared. The keys stay in the database - bring them back with "Show saved".',
     'Экран очищен, записи в базе сохранены.': 'Screen cleared, the database records are kept.',
-    'Загружено тестовых записей из базы: {total}.': 'Test records loaded from the database: {total}.',
-    'Показаны сохранённые тестовые записи: {total}.': 'Saved test records shown: {total}.',
-    'Остановите тестовый поиск перед удалением.': 'Stop the test search before deleting.',
+    'Загружено записей из базы: {total}.': 'Records loaded from the database: {total}.',
+    'Показаны сохранённые записи: {total}.': 'Saved records shown: {total}.',
+    'Остановите поиск по ключу перед удалением.': 'Stop the search before deleting.',
     'Пусто': 'Empty',
-    'Тестовая таблица пуста.': 'The test table is empty.',
-    'Удаление тестовых ключей': 'Delete test keys',
-    'Удалить {n} тестовых кошельков вместе с зашифрованными приватными ключами?\nВосстановить их будет невозможно.':
-        'Delete {n} test wallets together with their encrypted private keys?\nThey cannot be restored.',
-    'Удалено {n} тестовых записей. Действие необратимо.': 'Deleted {n} test records. This cannot be undone.',
-    'Удалено {n} тестовых записей.': 'Deleted {n} test records.',
+    'Таблица пуста.': 'The table is empty.',
+    'Удаление ключей': 'Delete keys',
+    'Удалить {n} кошельков вместе с зашифрованными приватными ключами?\nВосстановить их будет невозможно.':
+        'Delete {n} wallets together with their encrypted private keys?\nThey cannot be restored.',
+    'Удалено {n} записей. Действие необратимо.': 'Deleted {n} records. This cannot be undone.',
+    'Удалено {n} записей.': 'Deleted {n} records.',
     'точный': 'exact',
     'похожий': 'near',
     'рекорд': 'record',

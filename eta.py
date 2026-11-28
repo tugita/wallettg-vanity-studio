@@ -96,20 +96,20 @@ def character_probability(char, case='strict', minimum=0, both=True):
 
 TEXT = {
     'en': {
-        'both': ('Expected time: exact match — median {med}, average {mean}, 90 % within {p90} · '
-                 'near matches (matched ≥ {near}) — median {med_near}'),
+        'both': ('Expected time: exact match - median {med}, average {mean}, 90 % within {p90} · '
+                 'near matches (matched ≥ {near}) - median {med_near}'),
         'single': 'Expected time: median {med} · average {mean} · 90 % within {p90} (one match per {one_in} keys)',
-        'metric': ('Expected time: not estimated for records — it depends on the current maximum; '
+        'metric': ('Expected time: not estimated for records - it depends on the current maximum; '
                    'set a threshold to get an estimate.'),
         'char_record': ('Expected time: not estimated in record mode. '
                         'Set "how many times" to see an estimate.'),
         'human': ('less than a second', '{s:.0f} s', '{s:.0f} min', '{s:.1f} h', '{s:.1f} days', '{s:.1f} years'),
     },
     'ru': {
-        'both': ('Ожидаемое время: точное совпадение — медиана {med}, в среднем {mean}, 90 % за {p90} · '
-                 'похожие (совпало ≥ {near}) — медиана {med_near}'),
+        'both': ('Ожидаемое время: точное совпадение - медиана {med}, в среднем {mean}, 90 % за {p90} · '
+                 'похожие (совпало ≥ {near}) - медиана {med_near}'),
         'single': 'Ожидаемое время: медиана {med} · среднее {mean} · 90 % за {p90} (1 совпадение на {one_in} ключей)',
-        'metric': ('Ожидаемое время: не оценивается для рекордов — зависит от текущего максимума; '
+        'metric': ('Ожидаемое время: не оценивается для рекордов - зависит от текущего максимума; '
                    'ставьте порог, чтобы получить оценку.'),
         'char_record': ('Ожидаемое время: не оценивается в режиме рекордов. '
                         'Укажите «сколько раз», чтобы увидеть оценку.'),
@@ -120,7 +120,7 @@ TEXT = {
 
 def human(seconds, lang='en'):
     if seconds is None or not math.isfinite(seconds) or seconds <= 0:
-        return '—'
+        return '-'
     less, sec, mins, hours, days, years = TEXT.get(lang, TEXT['en'])['human']
     if seconds < 1:
         return less
@@ -172,5 +172,5 @@ def text_for(mode, keys_per_second, pattern='', position='suffix', case='strict'
         if mode == 'char' and int(minimum or 0) <= 0:
             return t['char_record']
         return ''
-    one_in = f'{1.0 / p:,.0f}'.replace(',', ' ') if p > 0 else '—'
+    one_in = f'{1.0 / p:,.0f}'.replace(',', ' ') if p > 0 else '-'
     return t['single'].format(med=median, mean=mean, p90=p90, one_in=one_in)

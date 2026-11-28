@@ -1,6 +1,6 @@
 # Установка · Installation
 
-WalletTg Vanity Studio V22.1 — Windows 10/11 x64 + NVIDIA RTX.
+WalletTg Vanity Studio V22.1 - Windows 10/11 x64 + NVIDIA RTX.
 
 ---
 
@@ -11,13 +11,13 @@ WalletTg Vanity Studio V22.1 — Windows 10/11 x64 + NVIDIA RTX.
 | ОС | Windows 10 или 11, 64-бит | шифрование секретов DPAPI есть только в Windows |
 | Видеокарта | NVIDIA GeForce RTX (сборка под `sm_89`, Ada) | CUDA-ядра поиска |
 | Драйвер | актуальный драйвер NVIDIA, `nvidia-smi` желателен | только телеметрия, без него поиск работает |
-| CUDA Toolkit | 13.4 (`nvcc`); другая версия — через переменную `NVCC` | однократная компиляция ядер |
+| CUDA Toolkit | 13.4 (`nvcc`); другая версия - через переменную `NVCC` | однократная компиляция ядер |
 | Средства сборки C++ | Microsoft Visual Studio 2022 Build Tools (`vcvars64.bat`) | NVCC нужен системный компилятор |
 | Python | 3.10 или новее, с Tkinter (входит в установщик с python.org) | графический интерфейс |
 | Node.js | 18 или новее (проверено на 24.x) | независимая проверка каждой находки |
 | Диск | ~150 МБ + место под базу | |
 
-`node_modules` в репозиторий не входит — один раз запустите `install-deps.cmd` (это `npm install` в `baseline/`). Без него верификатор не запустится.
+`node_modules` в репозиторий не входит - один раз запустите `install-deps.cmd` (это `npm install` в `baseline/`). Без него верификатор не запустится.
 
 ---
 
@@ -35,7 +35,7 @@ WalletTg Vanity Studio V22.1 — Windows 10/11 x64 + NVIDIA RTX.
    `[OK] Source wiring, two kernels, character/mask filters, no imposed compiler timeout`
    и `[OK] WalletTrampoline contract present`.
 
-   Если появилось `[FAIL]` — сначала устраните эту причину (чаще всего Node.js нет в `PATH`).
+   Если появилось `[FAIL]` - сначала устраните эту причину (чаще всего Node.js нет в `PATH`).
 
 3. Установите зависимости Node (один раз):
 
@@ -62,9 +62,9 @@ WalletTg Vanity Studio V22.1 — Windows 10/11 x64 + NVIDIA RTX.
   `v20_builds\<ядро>\compile.log`.
 * Перед любым поиском GPU проходит обязательный self-test: 64 кошелька, четыре
   криптографические стадии (SHA-512, PBKDF2, SLIP-0010, Ed25519) и эталонный отпечаток.
-  Поиск начинается только после успеха. При расхождении поиск блокируется — это защита, а не сбой.
+  Поиск начинается только после успеха. При расхождении поиск блокируется - это защита, а не сбой.
 * Ручная сборка: `BUILD_TWO_KERNELS.cmd` (ядра поиска) и `BUILD_RAW.cmd`
-  (ядро тестового режима).
+  (ядро режима с приватным ключом).
 
 ---
 
@@ -90,11 +90,11 @@ WalletTg Vanity Studio V22.1 — Windows 10/11 x64 + NVIDIA RTX.
 
 | Симптом | Причина и решение |
 |---|---|
-| `[FAIL] Node verifier syntax` | нет Node.js или версия ниже 18 — установите и откройте консоль заново |
+| `[FAIL] Node verifier syntax` | нет Node.js или версия ниже 18 - установите и откройте консоль заново |
 | `[FAIL] Python GUI syntax` | Python ниже 3.10 либо файл отредактирован с ошибкой |
 | `Ошибка сборки: см. compile.log` | проверьте путь к `vcvars64.bat` и `nvcc`; в логе ищите первую строку `error:` |
 | `nvcc not found` | добавьте `bin` CUDA в `PATH` или задайте `NVCC=C:\...\nvcc.exe` |
-| GPU self-test не прошёл | бинарник не соответствует исходникам — пересоберите ядра |
+| GPU self-test не прошёл | бинарник не соответствует исходникам - пересоберите ядра |
 | GUI не запускается | запустите `python app.py` из консоли и прочитайте текст ошибки |
 | Нет телеметрии GPU | `nvidia-smi` не в `PATH`; на сам поиск это не влияет |
-| Программа «зависла» на первом поиске | идёт сборка ядер — смотрите вкладку «Журнал» и `compile.log` |
+| Программа «зависла» на первом поиске | идёт сборка ядер - смотрите вкладку «Журнал» и `compile.log` |
