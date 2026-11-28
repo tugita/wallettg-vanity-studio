@@ -73,12 +73,18 @@ pattern you type and updates it from the live speed.
 
 Measured on a laptop RTX 4060 (24 SMs, CUDA 13.4):
 
-| Search | Keys/s | Addresses/s (UQ+EQ) | Median time to the first hit |
-|---|---:|---:|---|
-| `AA9999` at the end | 242 000 | 484 000 | seconds |
-| `TUGITA`, case-insensitive | 242 000 | 484 000 | about 26 minutes |
-| `TUGITA` at the end | 242 000 | 484 000 | about 27 hours |
-| `TUGITA` in private key mode | 1 400 000 | 2 800 000 | about 4.7 hours |
+| Search | Odds per key | Median time to the first hit |
+|---|---:|---|
+| `AA9999` at the end | 1 in 5 083 | under a second |
+| `_TON` at the end | 1 in 8 388 608 | 24 seconds |
+| `_7777` at the end | 1 in 536 870 912 | 26 minutes |
+| `TUGITA`, case-insensitive | 1 in 536 870 912 | 26 minutes |
+| `TUGITA` at the end | 1 in 34 359 738 368 | 27 hours |
+| `TUGITA`, private key mode | 1 in 34 359 738 368 | 4.7 hours |
+
+The rate is 242 000 keys per second, which is 484 000 addresses per second because UQ and EQ are checked together. The private key mode runs at 1 400 000 keys per second.
+
+Case-insensitive matching accepts all 64 case variants of a six-letter pattern (`tugita`, `TuGiTa` and so on), two choices for each of the six letters, so its odds are 64 times better than the exact match. That is why the same word needs 27 hours in one mode and 26 minutes in the other.
 
 Speed scales with the graphics card: a desktop RTX 4090 or 5090 produces several times more.
 The app shows the expected time for the selected pattern and updates it from the live speed.
